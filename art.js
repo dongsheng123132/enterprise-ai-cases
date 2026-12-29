@@ -1,6 +1,6 @@
 'use strict';
 // Original editorial illustrations. The perspective and gauges are decorative, not data scales.
-const themes={steel:['#112938','#6995a6','#93bbc8'],amber:['#32291f','#a26943','#e8b47f'],jade:['#0a302f','#448c85','#a1d4bc'],wine:['#302532','#93677d','#dbabbb']};
+const themes={red:['#381f1e','#b45e49','#ecc49d'],steel:['#112938','#6995a6','#93bbc8'],amber:['#32291f','#a26943','#e8b47f'],jade:['#0a302f','#448c85','#a1d4bc'],wine:['#302532','#93677d','#dbabbb']};
 const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const gold='#f6c278',white='#f1eee1',black='#091822';
 const rect=(x,y,w,h,c='url(#steel)',r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
@@ -22,6 +22,53 @@ function pageArt(id){
   const rim=(x,y,r)=>circle(x,y,r,metal,white)+circle(x,y,r-7,black,gold)+circle(x,y,5,brass);
   const windows=(x,y,z,n,m,step=16)=>times(n,i=>times(m,j=>iso([x+i*step,y,z+j*16],[x+i*step+7,y,z+j*16],(i+3*j)%5?black:gold,6)));
   switch(id){
+case 'electronics':return base+times(15,i=>{
+      const x=-112+16*i;
+      return iso([x,95,0],[x,68,0],gold,5)+iso([x,68,0],[x*.55,39,0])+iso([x,-95,0],[x*.47,-46,0],gold,2);
+    })+times(2,i=>times(6,j=>block(-125+i*216,-78+j*23,0,35,12,13,brass)))+
+      block(-76,-62,1,152,124,26,metal)+times(12,i=>block(-65+11*i,57,1,6,13,10,brass))+
+      block(-62,-49,27,124,98,66,dark,metal)+block(-51,-39,94,102,78,8,brass)+
+      times(5,i=>times(5,j=>block(-40+i*17,-31+j*13,103,13,10,3,dark)));
+    case 'machinery':return base+block(-124,-76,0,248,45,132)+block(-128,-84,133,256,64,30,brass)+
+      times(7,i=>block(-97,-17+i*16,0,194,10,13))+
+      block(-44,-12,13,85,60,22,brass)+block(-33,-63,121,66,96,56)+
+      block(-23,-16,79,46,41,42,metal,dark)+block(-9,-6,48,18,17,31,brass)+
+      iso([0,3,48],[0,3,35],gold,3);
+    case 'appliance':return rect(138,106,424,228,metal,12)+rect(150,117,296,206,dark,5)+
+      circle(298,220,94,black,white,3)+times(5,i=>'<g transform="rotate('+i*72+' 298 220)">'+
+      path('M298 220Q228 142 319 139Q366 149 298 220Z',metal)+'</g>')+
+      times(6,i=>circle(298,220,27+i*12,'none','#e6ebda',.8))+circle(298,220,19,brass)+
+      times(14,i=>rect(463,172+i*10,82,4,black))+rect(462,129,82,25,brass)+
+      [181,486].map(x=>rect(x,334,42,12,brass)).join('');
+    case 'textile':return base+times(3,i=>{
+      const x=206+i*139,y=141+i*26;
+      const disc=(h,f)=>'<ellipse cx="'+x+'" cy="'+(y+h)+'" rx="62" ry="23" fill="'+f+'" stroke="'+white+'"/>';
+      return disc(125,brass)+rect(x-50,y,100,124,metal)+times(15,j=>disc(108-j*8,i===1?dark:metal))+
+        disc(-6,brass)+rect(x-15,y-39,30,32,metal)+disc(-39,black).replace('rx="62"','rx="15"').replace('ry="23"','ry="6"');
+    });
+    case 'consumer':return rect(118,283,464,54,metal,15)+times(12,i=>rim(141+38*i,310,13))+
+      times(5,i=>'<g transform="translate('+(153+i*85)+' 0)">'+
+        path('M0 275V170L17 141V113H45V141L62 170V275Z',metal)+rect(15,102,32,16,brass,3)+
+        rect(1,185,60,54,dark)+circle(31,211,14,brass)+'</g>')+line(108,232,592,232,gold,3);
+    case 'materials':return times(3,i=>{
+      const x=185+i*137,y=227+(i===1?48:0);
+      return path('M'+(x-54)+' '+(y-54)+'l75 -55a76 76 0 0 1 108 108l-75 55Z',metal)+
+        circle(x,y,76,dark,white)+times(9,j=>circle(x,y,32+j*5,'none',j%3?white:gold))+
+        circle(x,y,27,black,gold,3);
+    });
+    case 'energy':return base+times(3,j=>times(4,i=>{
+      const x=-116+i*60,y=-76+j*54;
+      return block(x,y,0,50,44,106,metal)+block(x+9,y+6,106,31,11,8,brass)+block(x+9,y+26,106,31,11,8,dark);
+    }))+path('M355 267L317 312H340L332 337L374 292H350Z',gold);
+    case 'automotive':return path('M116 283V229L174 211L259 141H424L493 210L577 231V283Z',metal)+
+      path('M202 210L266 153H328V210ZM344 153H418L474 210H344Z',black)+
+      rect(121,239,49,13,brass)+rect(531,240,42,13,brass)+line(336,214,336,280,black,3)+
+      [220,472].map(x=>rim(x,283,52)+circle(x,283,26,metal)+circle(x,283,14,brass)).join('')+line(99,336,601,336);
+    case 'infra':return times(2,i=>rect(219+i*248,95,14,242,metal)+times(7,j=>line(226+i*248,103,116+j*37+i*248,257)))+
+      rect(95,257,510,19,metal)+rect(93,276,514,4,brass)+times(4,i=>line(120+i*5,327+i*7,580-i*5,327+i*7,white));
+    case 'operations':return times(6,i=>block(-99,-124,i*12,198,248,9,i===5?metal:top))+
+      times(9,i=>iso([-73,-52+i*17,70],[i%3?67:29,-52+i*17,70],black,4))+
+      block(-82,-105,69,112,29,3,brass)+circle(450,181,54,dark,gold,4)+path('M424 179L443 199L480 159','none',gold,7);
     case 'industry':return base+
       times(2,i=>block(-124+i*53,-63,0,32,33,126+i*51,dark)+
         times(4,j=>block(-126+i*53,-65,101+i*51+j*8,36,37,4,brass)))+

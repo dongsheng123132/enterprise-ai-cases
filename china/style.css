@@ -1,0 +1,10 @@
+:root{--ink:#122e2c;--dark:#092724;--gold:#efc68c;--rust:#94442b}
+#cover small{letter-spacing:.14em}
+#cover h1{font-size:clamp(43px,5.2vw,74px)}
+#cover .spread p{color:#c6d7d2}
+article .evidence{font-size:13px;color:var(--muted);margin-top:auto;line-height:1.7}
+article .actions{margin-top:0;border-top:1px solid var(--line)}
+article .source{max-width:100%;overflow-wrap:anywhere}
+article .region{font-size:13px;color:var(--muted)}
+#focusLink{order:-1}
+@media(max-width:730px){#region{grid-column:1/-1;grid-row:2}.spread>img{margin-top:24px}#cover h1{font-size:clamp(37px,11vw,50px)}}

@@ -59,3 +59,4 @@ function build(){
   write('README.md',read('README.template.md').replace('<!-- grid -->',()=>grid));
 }
 build();
+require('./china/build')({esc,image});
