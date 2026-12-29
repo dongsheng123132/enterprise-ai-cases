@@ -1,39 +1,53 @@
 # 企业 AI 落地案例库 · Enterprise AI Cases
 
-**16 条带原文的落地记录与方法，按工作任务选择。** 先看一个失败样本，校对工具报警 147 条，人工只核实了 4 条。能否省下时间，要把检查误报的成本一起算进去。
+**100 家机构 · 10 个行业 · 100 个独立原文链接**。先看别人把 AI 用在哪一步，再给自己的试点定一道验收题。
 
-[浏览全部案例与验收问题](library.md) · [下载浏览器单文件](https://github.com/dongsheng123132/enterprise-ai-cases/releases/latest/download/enterprise-ai-cases.html) · [企业试点与报价](https://blog.hequbing.com/post?slug=ai-business-consulting-process&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=readme)
+[打开完整目录](library.md) · [下载离线工具](https://github.com/dongsheng123132/enterprise-ai-cases/releases/latest/download/enterprise-ai-cases.html) · [CSV 表格](cases.csv) · [企业试点流程与报价](https://blog.hequbing.com/post?slug=ai-business-consulting-process&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=readme)
 
-由 [贺去病 AI 咨询 · Hequbing](https://blog.hequbing.com/post?slug=ai-business-consulting-process&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=consult#contact)（深圳）维护。保存 HTML 后在浏览器打开，无需注册、安装或 API 密钥。也可以下载仓库直接打开 index.html。
+![案例库界面](preview.png)
 
-![企业 AI 落地案例库界面](preview.png)
+## 选择专题
 
-## 怎样选第一条流程
+点插图或行业标题，可直接阅读十条案例和试点建议。下载 HTML 后用浏览器打开，支持搜索、筛选来源、导出单项试点单和批量清单。无需安装，不调用模型。
 
-| 你的任务 | 从这里开始 | 先问什么 |
-|---|---|---|
-| 识图与台账 | [CAD 对象清单](library.md#cad-ai-dwg-dxf-object-audit) | 每个结果能回到图纸吗？ |
-| 文档与表格 | [Word 附表](library.md#marine-docx-structure) | 逐行对得上吗？ |
-| 内部知识库 | [Stripe 技术资料](library.md#stripe) | 引用支持结论吗？ |
-| 客服 | [Klarna 退货](library.md#klarna) | 什么时候必须转人工？ |
+| 行业图册 | 研究问题与样本 |
+|:---:|:---|
+| [![主题插图](art/industry.svg)](industries/industry.md) | **[01 · 制造、工程与能源](industries/industry.md)**<br>图纸、产线和现场记录，先从哪里试？<br>Ferrovial · TAMKO · ENEOS Materials 等 |
+| [![主题插图](art/retail.svg)](industries/retail.md) | **[02 · 零售与电商](industries/retail.md)**<br>同一份商品资料，谁来确认它准确？<br>Wayfair · Lowe’s · 欧莱雅 L’Oréal 等 |
+| [![主题插图](art/payments.svg)](industries/payments.md) | **[03 · 银行与支付](industries/payments.md)**<br>从解释问题到执行动作，哪里必须停？<br>Klarna · BBVA · bunq 等 |
+| [![主题插图](art/finance.svg)](industries/finance.md) | **[04 · 保险、资管与财会](industries/finance.md)**<br>一笔数字能沿原路查回去吗？<br>Morgan Stanley · AIG · Armanino 等 |
+| [![主题插图](art/mobility.svg)](industries/mobility.md) | **[05 · 出行、配送与通信](industries/mobility.md)**<br>订单变了，下一次答复跟得上吗？<br>Uber · Booking.com · Grab 等 |
+| [![主题插图](art/learning.svg)](industries/learning.md) | **[06 · 教育与岗位培训](industries/learning.md)**<br>关掉助手后，学员还会做吗？<br>Khan Academy · Duolingo · ClassDojo 等 |
+| [![主题插图](art/legal.svg)](industries/legal.md) | **[07 · 法律服务与知识产权](industries/legal.md)**<br>文稿里的每一句话，能找到出处吗？<br>Eve Legal · EvenUp · Harvey 等 |
+| [![主题插图](art/media.svg)](industries/media.md) | **[08 · 内容、设计与传媒](industries/media.md)**<br>生成第一版后，要花多久才能交稿？<br>Canva · Descript · Figma 等 |
+| [![主题插图](art/business.svg)](industries/business.md) | **[09 · 企业运营与客户服务](industries/business.md)**<br>客服说已经解决，客户还会回来吗？<br>Indeed · Brainlabs · HubSpot 等 |
+| [![主题插图](art/code.svg)](industries/code.md) | **[10 · 软件与开发工具](industries/code.md)**<br>代码交付以后，谁为改动负责？<br>CircleCI · CodeRabbit · GitLab 等 |
 
-下载后输入关键词或筛选业务场景，点「导出试点单」取得试跑步骤、验收问题和负责人记录栏。用脱敏样本比较原流程和试点流程，复核时间也算进去。
+## 先做一次低成本验证
 
-4 条自有记录、10 条厂商案例、2 条方法示例已分开标注。厂商案例根据 OpenAI 公开介绍独立摘要，未独立审计。没有客户委托或合作背书的含义。所有试点建议均为本库整理。新增条目请在 data.json 提供来源、可验证的事实和验收问题，勿附客户原始文件。
+1. 找一条反复出现、手里已有输入和结果的流程。选一组能合法使用的脱敏样本，另留一批没参与调整的样本。
+2. 列出一个关键错误和一条停止条件。让另一位同事复跑，记录处理、等待、审校和返工的总用时。
+3. 和旧流程比较。把无法兑现的工时、运维费用和人工复核一起放进[企业 AI 回本计算器](https://github.com/dongsheng123132/ai-workflow-roi)。还没选技术路线时可参考[智能体选型指南](https://github.com/dongsheng123132/enterprise-agent-selector)。
 
-[估算项目回本时间](https://github.com/dongsheng123132/ai-workflow-roi) · [比较智能体实施方案](https://github.com/dongsheng123132/enterprise-agent-selector)
+[贺去病 AI 咨询 · 深圳](https://blog.hequbing.com/post?slug=companion-fde-delivery&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=fde) 整理。需要一起核对流程时，可先说明任务、当前耗时和最不能出错的一步。[查看合作入口](https://blog.hequbing.com/post?slug=ai-business-consulting-process&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=consult#contact)。不要提交客户原件、个人信息或保密文件。
+
+## 来源与边界
+
+- 2026-12-29 核对。按机构和来源去重，每个行业选 10 家。81 篇来自 [Anthropic 客户故事](https://claude.com/customers)，19 篇来自 [OpenAI 客户故事](https://openai.com/business/customer-stories/)。包括试点、团队内部应用、产品功能和客户访谈。样本偏向两家厂商的客户，不代表各行业使用比例。
+- 每条的第一段为原文事实摘要。公开数字沿用发布方口径，未经独立审计。试点和验收问题由维护者提出。没有把这些机构列为维护者客户。插图为原创行业示意，非现场照片。
+- 第一版 4 条自有记录和 2 条方法示例移至[总目录附录](library.md)，不计入 100 家。勘误请附原始公开链接、对应条目和须核对的内容。
 
 ## English
 
-Search 16 Chinese-language field records, vendor stories and practical guides. Each includes a source, a proposed pilot and an acceptance question. Filter in the offline app or use data.json. Vendor stories are attributed summaries, not independent performance tests.
+A Chinese-language field guide to AI adoption at **100 distinct organizations in 10 sectors**. Each entry links to the provider's original story and separates the reported use from an editorial pilot and acceptance question. These accounts are not audited performance benchmarks. Browse the [index](library.md), download [structured records](data.json), or open the standalone HTML release locally.
 
 ## Development
 
-Node.js 22+, no dependencies. Run tests and rebuild the standalone browser app after editing sources.
+Node.js 22+, no dependencies. Edit data.json, industries.json, appendix.json, README.template.md or the source templates and rebuild. The HTML, Markdown, SVG and CSV files are generated.
 
 ```sh
-node --test test.js
 node build.js
+node --test test.js
 ```
 
-[MIT](LICENSE) applies to this project's original materials. Third-party articles, trademarks and linked projects retain their respective rights.
+[MIT](LICENSE) covers the original project materials. Linked third-party publications and trademarks remain with their owners.

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "industry",
+    "num": "01",
+    "name": "制造、工程与能源",
+    "en": "Industry & energy",
+    "question": "图纸、产线和现场记录，先从哪里试？",
+    "insight": "Ferrovial 从二维图纸提取空间信息，TAMKO 顺着生产记录找停机规律。前者要看构件是否准确，后者要看产线是否真的少停。两种任务都应把原始编号留在结果里。",
+    "exercise": "挑一个已经完工的项目，先把缺件、错版和重复编号各埋一个，交给另一位工程师盲审。",
+    "metrics": "返工工时 / 原件可追溯率",
+    "slug": "cad-ai-dwg-dxf-object-audit",
+    "palette": "steel"
+  },
+  {
+    "id": "retail",
+    "num": "02",
+    "name": "零售与电商",
+    "en": "Retail & commerce",
+    "question": "同一份商品资料，谁来确认它准确？",
+    "insight": "Wayfair 先补目录属性，Lowe’s 从顾客的家装需求出发做选品。上游把材料或尺寸写错，下游哪怕回答流畅，也可能推荐错货。",
+    "exercise": "先固定一组相似型号，分别对照目录、客服答复和门店实物。",
+    "metrics": "错配型号数 / 二次求助率",
+    "slug": "companion-fde-delivery",
+    "palette": "amber"
+  },
+  {
+    "id": "payments",
+    "num": "03",
+    "name": "银行与支付",
+    "en": "Banking & payments",
+    "question": "从解释问题到执行动作，哪里必须停？",
+    "insight": "Stripe 从技术资料中找答案，Qonto 把资料变成待确认的转账信息。两者相差的一步，是从文本走向可能产生实际后果的操作。",
+    "exercise": "使用虚构单据和隔离账号验证。先测试取消、缺项与名称冲突，全程禁用真实支付。",
+    "metrics": "字段差错数 / 审批覆盖率",
+    "slug": "ai-business-consulting-process",
+    "palette": "jade"
+  },
+  {
+    "id": "finance",
+    "num": "04",
+    "name": "保险、资管与财会",
+    "en": "Insurance & finance",
+    "question": "一笔数字能沿原路查回去吗？",
+    "insight": "Newfront 要处理不同保险文件的列名和版式，Brex 还要判断费用是否符合企业规定。先固定单据和制度的版本，才知道问题出在读表还是解释。",
+    "exercise": "用一批脱敏材料逐行复核，另做一批破损、缺页和单位变化的反例。",
+    "metrics": "字段一致率 / 例外漏报数",
+    "slug": "marine-docx-structure",
+    "palette": "wine"
+  },
+  {
+    "id": "mobility",
+    "num": "05",
+    "name": "出行、配送与通信",
+    "en": "Mobility & telecom",
+    "question": "订单变了，下一次答复跟得上吗？",
+    "insight": "Uber 处理用户怎样说出需求，Lyft 要考虑司机所在地的规则，T-Mobile 则要跨系统追踪状态。一个请求在多个环节传递时，时间和地区同样重要。",
+    "exercise": "拿一次已结束的服务事件，在不同时间点重放。标注每次回复当时能看到的信息。",
+    "metrics": "重复来电率 / 状态错用次数",
+    "slug": "companion-fde-delivery",
+    "palette": "steel"
+  },
+  {
+    "id": "learning",
+    "num": "06",
+    "name": "教育与岗位培训",
+    "en": "Learning & training",
+    "question": "关掉助手后，学员还会做吗？",
+    "insight": "Khan Academy 从循序提示入手，Yoodli 给销售人员安排练习对话。衡量培训成效时，可以留一道没有演练过的新题。",
+    "exercise": "把练习和考核分开。使用匿名材料，隔几天再安排相似任务，比较独立完成情况。",
+    "metrics": "独立完成率 / 复训时间",
+    "slug": "ai-business-consulting-process",
+    "palette": "jade"
+  },
+  {
+    "id": "legal",
+    "num": "07",
+    "name": "法律服务与知识产权",
+    "en": "Legal & IP",
+    "question": "文稿里的每一句话，能找到出处吗？",
+    "insight": "Steno 把问题带回笔录，Solve Intelligence 把技术条目带回公开资料。先抽查引用位置，再复核引文是否真正支持结论。",
+    "exercise": "用已公开或明确获授权的样本做复跑，原文和草稿并排交给专业人员判断。",
+    "metrics": "有效引用率 / 人工修订轮次",
+    "slug": "marine-docx-structure",
+    "palette": "wine"
+  },
+  {
+    "id": "media",
+    "num": "08",
+    "name": "内容、设计与传媒",
+    "en": "Media & design",
+    "question": "生成第一版后，要花多久才能交稿？",
+    "insight": "Gamma 组织演示材料，Lokalise 处理本地化，Wedia 管理素材标签。它们的共同成本往往在首稿之后，包括核实事实、修正术语和重新排版。",
+    "exercise": "固定一份授权素材和品牌词表，记录从输入到批准使用的全过程。",
+    "metrics": "首稿采纳率 / 终审用时",
+    "slug": "doc-consistency-147-findings",
+    "palette": "amber"
+  },
+  {
+    "id": "business",
+    "num": "09",
+    "name": "企业运营与客户服务",
+    "en": "Business operations",
+    "question": "客服说已经解决，客户还会回来吗？",
+    "insight": "Intercom 等平台关注问题处理，Box 把资料转成文档。对前者可以追查有没有重复咨询，对后者则要检查文档能否交给下一个岗位继续使用。",
+    "exercise": "把同一事项的多次请求归在一起，记录接手人还需要追问的内容。",
+    "metrics": "重复咨询率 / 交接缺项数",
+    "slug": "companion-fde-delivery",
+    "palette": "jade"
+  },
+  {
+    "id": "code",
+    "num": "10",
+    "name": "软件与开发工具",
+    "en": "Software engineering",
+    "question": "代码交付以后，谁为改动负责？",
+    "insight": "CircleCI 做验证，CodeRabbit 做审阅，Sentry 把故障带到修复环节。写出代码只占一部分，完整时间还包括等待、验证和返工。",
+    "exercise": "用已关闭的问题重放一次，从领取任务计时到通过复核。只在测试分支操作。",
+    "metrics": "回归通过率 / 每次合并的总工时",
+    "slug": "uking-installation-engineering",
+    "palette": "steel"
+  }
+]

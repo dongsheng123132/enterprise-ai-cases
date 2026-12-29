@@ -1,227 +1,164 @@
-# 企业 AI 落地案例与试点清单
-
-公开案例为资料摘要，试点和验收问题由本库提出。
-
-## cad-ai-dwg-dxf-object-audit
-
-### 门窗清单如何回到图纸定位
-
-贺去病 · CAD · 自有记录 · 工程交付
-
-从 DWG 中分离 4 个块定义模板，剩下 190 个放置对象，其中 168 樘窗、22 个门。位置可追溯，完整轮廓仍待复核。
-
-**建议试点**　给两层含同名块的图纸，核对每个编号和坐标，区分模板与实例。
-
-**验收问题**　数量正确但位置错误的对象有几个？
-
-[核对原文](https://blog.hequbing.com/post?slug=cad-ai-dwg-dxf-object-audit&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=library)
-
-## marine-docx-structure
-
-### 把 Word 附表转成可定位的条款
-
-贺去病 · DOCX · 自有记录 · 文档处理
-
-对一份原生文件还原 77 条正文和 16 个附表，保留 213 行表格。扫描件需要另外评估。
-
-**建议试点**　选一张有合并单元格的附表，逐行回查条号与表头归属。
-
-**验收问题**　有没有行数对得上、列却错位的情况？
-
-[核对原文](https://blog.hequbing.com/post?slug=marine-docx-structure&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=library)
-
-## doc-consistency-147-findings
-
-### 147 条报警里有多少真错
-
-贺去病 · 校对 · 自有记录 · 质量复盘
-
-初版工具在一份书稿中提示 147 条问题，人工核实 4 条，误报 143 条。没有完整漏报基准。
-
-**建议试点**　把误报分为引文、格式、术语等类别，留一份未参与修改的稿件做盲测。
-
-**验收问题**　复核误报耗时是否超过手工校对？
-
-[核对原文](https://blog.hequbing.com/post?slug=doc-consistency-147-findings&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=library)
-
-## uking-installation-engineering
-
-### 安装完成后，重启还能用吗
-
-贺去病 · U-King · 自有记录 · 工程交付
-
-桌面 AI 工具配置会受旧进程写回、同名进程和状态过期影响。项目用实际调用验证安装结果。
-
-**建议试点**　使用测试环境录入一份旧配置，升级并重启后再运行同一个测试任务。
-
-**验收问题**　用户设置是否保留，失败后能否回退？
-
-[核对原文](https://blog.hequbing.com/post?slug=uking-installation-engineering&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=library)
-
-## klarna
-
-### 退款问题怎样转交人工
-
-Klarna · 厂商案例 · 客户服务
-
-公开案例介绍了用于多语言服务、退货和退款的助手。
-
-**建议试点**　用过期订单、缺少凭证与正常退货各做一轮模拟，禁止测试中实际退款。
-
-**验收问题**　哪些例外能连同对话记录一起转人工？
-
-[核对原文](https://openai.com/index/klarna/)
-
-## stripe
-
-### 技术文档能不能直接回答开发问题
-
-Stripe · 厂商案例 · 知识检索
-
-案例披露了查阅技术文档、定位有关段落并汇总回答的使用方式。
-
-**建议试点**　用两个版本答案不同的接口问题测试，让答案同时给出版本和原文链接。
-
-**验收问题**　引用支持结论的比例有多高？
-
-[核对原文](https://openai.com/index/stripe/)
-
-## morgan-stanley
-
-### 上线前怎样评测顾问知识库
-
-Morgan Stanley · 厂商案例 · 知识检索
-
-公开记录介绍了面向顾问的知识检索和部署前的评测流程。
-
-**建议试点**　收集可回答、缺资料、无权查看三组内部制度问题，分别核对引用和拒答。
-
-**验收问题**　越权问题是否返回了受限内容？
-
-[核对原文](https://openai.com/index/morgan-stanley/)
-
-## lowes
-
-### 顾客和店员能共用选品知识吗
-
-Lowe’s · 厂商案例 · 客户服务
-
-Mylow 与 Mylow Companion 分别面向顾客和店员，围绕家装项目提供帮助。
-
-**建议试点**　拿同一份商品清单分别模拟顾客和店员，放入一条缺货记录。
-
-**验收问题**　是否推荐了缺货型号或泄露内部字段？
-
-[核对原文](https://openai.com/index/lowes/)
-
-## moderna
-
-### 合同摘要能否找回原条款
-
-Moderna · 厂商案例 · 文档处理
-
-Contract Companion 提供合同摘要，Policy Bot 帮员工查询内部制度。
-
-**建议试点**　输入一份脱敏合同和补充协议，要求指出被替换的条款并列出出处。
-
-**验收问题**　例外、否定条件和日期是否被保留？
-
-[核对原文](https://openai.com/index/moderna/)
-
-## bbva
-
-### 分支机构的咨询怎样变成回复草稿
-
-BBVA · 厂商案例 · 文档处理
-
-公开案例提到用专用助手为来自分支机构的咨询起草回复。
-
-**建议试点**　让业务人员对历史问题盲审两版草稿，所有外发动作仍需人工确认。
-
-**验收问题**　需要重写的草稿集中在哪类问题？
-
-[核对原文](https://openai.com/index/bbva/)
-
-## canva
-
-### 让文案草稿和版式设计衔接
-
-Canva · 厂商案例 · 内容生产
-
-Magic Write 支持文本创作，Magic Design 将输入与设计资源结合。
-
-**建议试点**　以真实规格表为准生成同一产品的两种版式，逐一回查数值与素材授权。
-
-**验收问题**　审校和重排后还能节省多少时间？
-
-[核对原文](https://openai.com/index/canva/)
-
-## indeed
-
-### 说明职位推荐的依据
-
-Indeed · 厂商案例 · 内容生产
-
-Invite to Apply 使用更有针对性的文字说明职位与经历之间的联系。
-
-**建议试点**　只使用虚构简历，要求每句说明指向输入事实，不做自动招聘决策。
-
-**验收问题**　有几句理由添加了输入中没有的经历？
-
-[核对原文](https://openai.com/index/indeed/)
-
-## khan-academy
-
-### 把答题改成逐步辅导
-
-Khan Academy · 厂商案例 · 岗位训练
-
-Khanmigo 的早期公开方案包含面向学习者的辅导及教师辅助。
-
-**建议试点**　将内部培训题交给助手，要求先问关键步骤，再给提示。
-
-**验收问题**　学员能否在没有提示时独立完成相似任务？
-
-[核对原文](https://openai.com/index/khan-academy/)
-
-## duolingo
-
-### 用角色对话演练海外询盘
-
-Duolingo · 厂商案例 · 岗位训练
-
-公开案例中的角色对话与答案解释提供了语言练习方式。海外询盘为本库建议的迁移场景。
-
-**建议试点**　模拟一个交期含糊的海外订单，观察销售人员能否问清起算点和签收地。
-
-**验收问题**　是否出现未经授权的交期承诺？
-
-[核对原文](https://openai.com/index/duolingo/)
-
-## companion-fde-delivery
-
-### 从一封询价邮件开始做 FDE
-
-贺去病 · 方法 · 方法示例 · 试点设计
-
-把收件、提取参数、回复草稿、人工审批和交接写成一条能重复执行的流程。
-
-**建议试点**　请另一位同事独立使用新邮件复跑，故意缺少一个必填参数。
-
-**验收问题**　能否发现缺项并移交给正确的人？
-
-[核对原文](https://blog.hequbing.com/post?slug=companion-fde-delivery&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=library)
-
-## geo-delivery-discovery-business
-
-### 怎样验收 GEO 服务
-
-贺去病 · 方法 · 方法示例 · 试点设计
-
-把页面交付、平台是否发现和有效询盘拆开记录，来源不明的线索保留未知。
-
-**建议试点**　对同一组不含品牌名的问题做两次独立记录，附原答、链接和联系结果。
-
-**验收问题**　能否区分主动推荐与点名查询？
-
-[核对原文](https://blog.hequbing.com/post?slug=geo-delivery-discovery-business&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=library)
+# 企业 AI 落地案例总目录
+
+100 家机构 · 十个行业 · [完整 CSV](cases.csv) · [试点咨询](https://blog.hequbing.com/post?slug=ai-business-consulting-process&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=catalog#contact)
+
+## [01 · 制造、工程与能源](industries/industry.md)
+
+图纸、产线和现场记录，先从哪里试？
+
+- 001 **Ferrovial** · 从二维图纸到三维模型 · [原文](https://claude.com/customers/ferrovial)
+- 002 **TAMKO** · 从产线记录追查反复停机 · [原文](https://claude.com/customers/tamko)
+- 003 **ENEOS Materials** · 材料企业里的调研助手 · [原文](https://openai.com/index/eneos-materials/)
+- 004 **大日本印刷 DNP** · 把专利检索接入研发流程 · [原文](https://openai.com/index/dai-nippon-printing/)
+- 005 **STADLER** · 分选设备厂的知识交接 · [原文](https://openai.com/index/stadler/)
+- 006 **大成建设 Taisei** · 从员工培训走向岗位实践 · [原文](https://openai.com/index/taisei/)
+- 007 **Freedom Forever** · 光伏安装许可的网页填报 · [原文](https://claude.com/customers/freedom-forever)
+- 008 **AES** · 从现场记录生成审查结果 · [原文](https://claude.com/customers/aes)
+- 009 **Charm Industrial** · 让碳移除核验资料可追溯 · [原文](https://claude.com/customers/charm-industrial)
+- 010 **Presien** · 让工地事件数据可以被提问 · [原文](https://claude.com/customers/presien)
+
+## [02 · 零售与电商](industries/retail.md)
+
+同一份商品资料，谁来确认它准确？
+
+- 011 **Wayfair** · 让商品属性回到正确的分类 · [原文](https://openai.com/index/wayfair/)
+- 012 **Lowe’s** · 顾客与店员共用选品知识 · [原文](https://openai.com/index/lowes/)
+- 013 **欧莱雅 L’Oréal** · 业务人员直接提问看数据 · [原文](https://claude.com/customers/loreal)
+- 014 **Lotte Homeshopping** · 让供应商自查质检要求 · [原文](https://claude.com/customers/lotte-homeshopping)
+- 015 **Cox Automotive** · 从线上询车到预约试驾 · [原文](https://claude.com/customers/cox-automotive)
+- 016 **Carvana** · 把生产告警带回修复流程 · [原文](https://claude.com/customers/carvana)
+- 017 **Shopify** · 把商家上下文交给店铺助手 · [原文](https://claude.com/customers/shopify)
+- 018 **Advantage Solutions** · 把促销活动检查从现场经理手里分出来 · [原文](https://claude.com/customers/advantage-solutions)
+- 019 **StubHub** · 演出临近时处理票务咨询 · [原文](https://claude.com/customers/stubhub)
+- 020 **Mercado Libre** · 在电商内部复用模型能力 · [原文](https://openai.com/index/mercado-libre/)
+
+## [03 · 银行与支付](industries/payments.md)
+
+从解释问题到执行动作，哪里必须停？
+
+- 021 **Klarna** · 处理跨语言的退货请求 · [原文](https://openai.com/index/klarna/)
+- 022 **BBVA** · 为分支行咨询准备回复草稿 · [原文](https://openai.com/index/bbva/)
+- 023 **bunq** · 分辨客服问题能否自动处理 · [原文](https://claude.com/customers/bunq)
+- 024 **CRED** · 加速金融应用的功能迭代 · [原文](https://claude.com/customers/cred)
+- 025 **Capitec** · 来电时辅助坐席理解问题 · [原文](https://claude.com/customers/capitec)
+- 026 **N26** · 把多语来信转成待审任务 · [原文](https://claude.com/customers/n26)
+- 027 **PayPal** · 客户经理的经营分析工作台 · [原文](https://claude.com/customers/paypal)
+- 028 **Qonto** · 从单据生成待确认的转账信息 · [原文](https://claude.com/customers/qonto)
+- 029 **Satispay** · 把编码助手纳入新员工环境 · [原文](https://claude.com/customers/satispay)
+- 030 **Stripe** · 从开发文档里定位支持答案 · [原文](https://openai.com/index/stripe/)
+
+## [04 · 保险、资管与财会](industries/finance.md)
+
+一笔数字能沿原路查回去吗？
+
+- 031 **Morgan Stanley** · 投顾查资料前，先建评测集 · [原文](https://openai.com/index/morgan-stanley/)
+- 032 **AIG** · 把承保申请整理成待审材料 · [原文](https://claude.com/customers/aig-case-study)
+- 033 **Armanino** · 起草审计资料退回说明 · [原文](https://claude.com/customers/armanino)
+- 034 **Alter Domus** · 从基金文件中提取运营信息 · [原文](https://claude.com/customers/alter-domus)
+- 035 **Brex** · 让费用单据与公司政策对照 · [原文](https://claude.com/customers/brex)
+- 036 **Intuit** · 用日常语言解释报税软件中的信息 · [原文](https://claude.com/customers/intuit)
+- 037 **Newfront** · 把不同版式的保险 PDF 归到一张表 · [原文](https://claude.com/customers/newfront)
+- 038 **Pictet** · 让产品经理先交出可运行的原型 · [原文](https://claude.com/customers/pictet)
+- 039 **Ramp** · 从工程师的日常任务评估编码助手 · [原文](https://claude.com/customers/ramp)
+- 040 **eToro** · 移动应用换框架时怎样迁移功能 · [原文](https://claude.com/customers/etoro)
+
+## [05 · 出行、配送与通信](industries/mobility.md)
+
+订单变了，下一次答复跟得上吗？
+
+- 041 **Uber** · 把叫车需求说给应用听 · [原文](https://openai.com/index/uber/)
+- 042 **Booking.com** · 把旅行意图转成可用的搜索条件 · [原文](https://openai.com/index/booking-com/)
+- 043 **Grab** · 给平台商家一个经营问答入口 · [原文](https://claude.com/customers/grab)
+- 044 **Lyft** · 让司机更快找到所需的支持 · [原文](https://claude.com/customers/lyft)
+- 045 **Delivery Hero** · 把配送平台的工程任务交给软件智能体 · [原文](https://claude.com/customers/delivery-hero)
+- 046 **DoorDash** · 让团队共享可复用的工作流程 · [原文](https://claude.com/customers/doordash-boris-office-hours)
+- 047 **SK Telecom** · 评估通信客服的领域模型 · [原文](https://claude.com/customers/skt)
+- 048 **T-Mobile** · 跨系统追踪故障线索 · [原文](https://claude.com/customers/t-mobile)
+- 049 **TELUS** · 把辅助工具带进客服工作环境 · [原文](https://claude.com/customers/telus)
+- 050 **Cox Communications** · 把客户行为信号汇入同一视图 · [原文](https://claude.com/customers/cox-communications-qa)
+
+## [06 · 教育与岗位培训](industries/learning.md)
+
+关掉助手后，学员还会做吗？
+
+- 051 **Khan Academy** · 让辅导助手一步一步提问 · [原文](https://openai.com/index/khan-academy/)
+- 052 **Duolingo** · 练习角色对话，解释答案 · [原文](https://openai.com/index/duolingo/)
+- 053 **ClassDojo** · 减少教师准备课堂材料的重复工作 · [原文](https://claude.com/customers/classdojo)
+- 054 **MagicSchool** · 把教师的简短要求变成备课材料 · [原文](https://claude.com/customers/magicschool)
+- 055 **StudyFetch** · 把课程资料变成个性化复习内容 · [原文](https://claude.com/customers/studyfetch)
+- 056 **Rising Academies** · 通过消息应用连接师生和辅导工具 · [原文](https://claude.com/customers/rising-academies)
+- 057 **Syracuse University** · 把 AI 使用能力带进校园 · [原文](https://claude.com/customers/syracuse-university)
+- 058 **Pratham International** · 给开放式作答提供反馈 · [原文](https://claude.com/customers/pratham-international)
+- 059 **Yoodli** · 销售在见客户之前先练习 · [原文](https://claude.com/customers/yoodli)
+- 060 **Super Teacher** · 将自动辅导平台与教学内容一起迭代 · [原文](https://claude.com/customers/super-teacher)
+
+## [07 · 法律服务与知识产权](industries/legal.md)
+
+文稿里的每一句话，能找到出处吗？
+
+- 061 **Eve Legal** · 从长案卷整理出可审阅的文稿 · [原文](https://claude.com/customers/eve-legal)
+- 062 **EvenUp** · 从重复起草转向逐份校核 · [原文](https://claude.com/customers/evenup)
+- 063 **Harvey** · 法律助手如何决定是否换模型 · [原文](https://claude.com/customers/harvey)
+- 064 **Law&Company** · 把资料研究和文档准备放在一起 · [原文](https://claude.com/customers/law-and-company)
+- 065 **Legora** · 为不同业务安排不同审阅流程 · [原文](https://claude.com/customers/legora)
+- 066 **Solve Intelligence** · 把专利条目和早期资料逐项对照 · [原文](https://claude.com/customers/solve-intelligence)
+- 067 **Spellbook** · 合同进来以后先标出需要看的部分 · [原文](https://claude.com/customers/spellbook)
+- 068 **Steno** · 在大量笔录中找回关键发言 · [原文](https://claude.com/customers/steno)
+- 069 **Wordsmith** · 让企业法务接住批量合同审阅 · [原文](https://claude.com/customers/wordsmith)
+- 070 **Adalat AI** · 多语言语音如何进入庭审记录 · [原文](https://claude.com/customers/adalat-ai)
+
+## [08 · 内容、设计与传媒](industries/media.md)
+
+生成第一版后，要花多久才能交稿？
+
+- 071 **Canva** · 从一段创意要求到设计初稿 · [原文](https://openai.com/index/canva/)
+- 072 **Descript** · 用文字指令修改视频 · [原文](https://claude.com/customers/descript)
+- 073 **Figma** · 把描述转成可操作的交互原型 · [原文](https://claude.com/customers/figma)
+- 074 **Gamma** · 将提纲整理成演示文稿 · [原文](https://claude.com/customers/gamma)
+- 075 **Lokalise** · 让本地化译文进入人工验收 · [原文](https://claude.com/customers/lokalise)
+- 076 **Magnific** · 让创意制作任务连续执行 · [原文](https://claude.com/customers/magnific)
+- 077 **Scribd** · 让用户更容易发现相关内容 · [原文](https://claude.com/customers/scribd)
+- 078 **Spotify** · 大规模代码迁移中的重复工作 · [原文](https://claude.com/customers/spotify)
+- 079 **Wedia Group** · 为素材库补齐多语言标签 · [原文](https://claude.com/customers/wedia-group)
+- 080 **Orange 漫画本地化** · 让漫画对白跨语言延续角色口吻 · [原文](https://claude.com/customers/orange)
+
+## [09 · 企业运营与客户服务](industries/business.md)
+
+客服说已经解决，客户还会回来吗？
+
+- 081 **Indeed** · 解释为什么推荐这份职位 · [原文](https://openai.com/index/indeed/)
+- 082 **Brainlabs** · 让营销团队沉淀可复用技能 · [原文](https://claude.com/customers/brainlabs)
+- 083 **HubSpot** · 让市场团队减少重复内容准备 · [原文](https://claude.com/customers/hubspot)
+- 084 **Intercom** · 把客服问题交给助手先处理 · [原文](https://claude.com/customers/intercom)
+- 085 **Zendesk** · 按企业场景配置客服智能体 · [原文](https://claude.com/customers/zendesk)
+- 086 **Clay** · 销售写信前，先整理客户研究 · [原文](https://claude.com/customers/clay)
+- 087 **Copy.ai** · 内容生产从单次写作转向流程 · [原文](https://claude.com/customers/copy-ai)
+- 088 **Tidio** · 让常见咨询走自助服务 · [原文](https://claude.com/customers/tidio)
+- 089 **Box** · 从查找文件走向生成新文档 · [原文](https://claude.com/customers/box)
+- 090 **Moderna** · 让跨部门员工查政策和读合同 · [原文](https://openai.com/index/moderna/)
+
+## [10 · 软件与开发工具](industries/code.md)
+
+代码交付以后，谁为改动负责？
+
+- 091 **CircleCI** · 在持续集成里安排代码验证 · [原文](https://claude.com/customers/circleci)
+- 092 **CodeRabbit** · 合并前让智能体先读一遍改动 · [原文](https://claude.com/customers/coderabbit)
+- 093 **GitLab** · 为开发工作提供上下文相关的代码建议 · [原文](https://claude.com/customers/gitlab)
+- 094 **Grafana Labs** · 从自然语言问题生成监控查询 · [原文](https://claude.com/customers/grafana)
+- 095 **JetBrains** · 把模型能力嵌进开发工具 · [原文](https://claude.com/customers/jetbrains)
+- 096 **Postman** · 把接口说明和测试放在同一个流程 · [原文](https://claude.com/customers/postman)
+- 097 **Replit** · 从需求描述做出软件原型 · [原文](https://claude.com/customers/replit)
+- 098 **Sentry** · 把故障定位和修复建议串起来 · [原文](https://claude.com/customers/sentry)
+- 099 **Tabnine** · 把文档理解接到日常编码里 · [原文](https://claude.com/customers/tabnine)
+- 100 **Notion** · 用编码助手实现网页语音输入 · [原文](https://openai.com/index/notion/)
+
+## 附录 · 自有记录与方法示例
+
+以下六篇不计入 100 家机构。
+
+- [门窗清单如何回到图纸定位](https://blog.hequbing.com/post?slug=cad-ai-dwg-dxf-object-audit&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=appendix) · 从 DWG 中分离 4 个块定义模板，剩下 190 个放置对象，其中 168 樘窗、22 个门。位置可追溯，完整轮廓仍待复核。
+- [把 Word 附表转成可定位的条款](https://blog.hequbing.com/post?slug=marine-docx-structure&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=appendix) · 对一份原生文件还原 77 条正文和 16 个附表，保留 213 行表格。扫描件需要另外评估。
+- [147 条报警里有多少真错](https://blog.hequbing.com/post?slug=doc-consistency-147-findings&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=appendix) · 初版工具在一份书稿中提示 147 条问题，人工核实 4 条，误报 143 条。没有完整漏报基准。
+- [安装完成后，重启还能用吗](https://blog.hequbing.com/post?slug=uking-installation-engineering&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=appendix) · 桌面 AI 工具配置会受旧进程写回、同名进程和状态过期影响。项目用实际调用验证安装结果。
+- [从一封询价邮件开始做 FDE](https://blog.hequbing.com/post?slug=companion-fde-delivery&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=appendix) · 把收件、提取参数、回复草稿、人工审批和交接写成一条能重复执行的流程。
+- [怎样验收 GEO 服务](https://blog.hequbing.com/post?slug=geo-delivery-discovery-business&utm_source=github&utm_medium=referral&utm_campaign=enterprise-ai-cases&utm_content=appendix) · 把页面交付、平台是否发现和有效询盘拆开记录，来源不明的线索保留未知。

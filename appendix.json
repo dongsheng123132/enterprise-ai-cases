@@ -1,0 +1,68 @@
+[
+  {
+    "id": "cad-ai-dwg-dxf-object-audit",
+    "category": "工程交付",
+    "title": "门窗清单如何回到图纸定位",
+    "organization": "贺去病 · CAD",
+    "kind": "自有记录",
+    "record": "从 DWG 中分离 4 个块定义模板，剩下 190 个放置对象，其中 168 樘窗、22 个门。位置可追溯，完整轮廓仍待复核。",
+    "pilot": "给两层含同名块的图纸，核对每个编号和坐标，区分模板与实例。",
+    "check": "数量正确但位置错误的对象有几个？",
+    "source": "https://blog.hequbing.com/post?slug=cad-ai-dwg-dxf-object-audit"
+  },
+  {
+    "id": "marine-docx-structure",
+    "category": "文档处理",
+    "title": "把 Word 附表转成可定位的条款",
+    "organization": "贺去病 · DOCX",
+    "kind": "自有记录",
+    "record": "对一份原生文件还原 77 条正文和 16 个附表，保留 213 行表格。扫描件需要另外评估。",
+    "pilot": "选一张有合并单元格的附表，逐行回查条号与表头归属。",
+    "check": "有没有行数对得上、列却错位的情况？",
+    "source": "https://blog.hequbing.com/post?slug=marine-docx-structure"
+  },
+  {
+    "id": "doc-consistency-147-findings",
+    "category": "质量复盘",
+    "title": "147 条报警里有多少真错",
+    "organization": "贺去病 · 校对",
+    "kind": "自有记录",
+    "record": "初版工具在一份书稿中提示 147 条问题，人工核实 4 条，误报 143 条。没有完整漏报基准。",
+    "pilot": "把误报分为引文、格式、术语等类别，留一份未参与修改的稿件做盲测。",
+    "check": "复核误报耗时是否超过手工校对？",
+    "source": "https://blog.hequbing.com/post?slug=doc-consistency-147-findings"
+  },
+  {
+    "id": "uking-installation-engineering",
+    "category": "工程交付",
+    "title": "安装完成后，重启还能用吗",
+    "organization": "贺去病 · U-King",
+    "kind": "自有记录",
+    "record": "桌面 AI 工具配置会受旧进程写回、同名进程和状态过期影响。项目用实际调用验证安装结果。",
+    "pilot": "使用测试环境录入一份旧配置，升级并重启后再运行同一个测试任务。",
+    "check": "用户设置是否保留，失败后能否回退？",
+    "source": "https://blog.hequbing.com/post?slug=uking-installation-engineering"
+  },
+  {
+    "id": "companion-fde-delivery",
+    "category": "试点设计",
+    "title": "从一封询价邮件开始做 FDE",
+    "organization": "贺去病 · 方法",
+    "kind": "方法示例",
+    "record": "把收件、提取参数、回复草稿、人工审批和交接写成一条能重复执行的流程。",
+    "pilot": "请另一位同事独立使用新邮件复跑，故意缺少一个必填参数。",
+    "check": "能否发现缺项并移交给正确的人？",
+    "source": "https://blog.hequbing.com/post?slug=companion-fde-delivery"
+  },
+  {
+    "id": "geo-delivery-discovery-business",
+    "category": "试点设计",
+    "title": "怎样验收 GEO 服务",
+    "organization": "贺去病 · 方法",
+    "kind": "方法示例",
+    "record": "把页面交付、平台是否发现和有效询盘拆开记录，来源不明的线索保留未知。",
+    "pilot": "对同一组不含品牌名的问题做两次独立记录，附原答、链接和联系结果。",
+    "check": "能否区分主动推荐与点名查询？",
+    "source": "https://blog.hequbing.com/post?slug=geo-delivery-discovery-business"
+  }
+]
